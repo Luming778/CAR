@@ -94,19 +94,12 @@ int main(void)
   MX_CAN_Init();
   MX_USART3_UART_Init();
   MX_USART1_UART_Init();
+  MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
-	
   OLED_Init();
-	
-	/*在(0, 0)位置显示字符'A'，字体大小为8*16点阵*/
-	OLED_ShowChar(0, 0, 'A', OLED_8X16);
-	
-	/*在(16, 0)位置显示字符串"Hello World!"，字体大小为8*16点阵*/
-	OLED_ShowString(16, 0, "Hello World!", OLED_8X16);
-	OLED_Printf(16,16,OLED_8X16,"你好aa");
-	OLED_Update();
-	  printf("a");
-	
+  HAL_CAN_Start(&hcan);
+  CAN_FilterConfig();
+
   /* USER CODE END 2 */
 
   /* Init scheduler */
@@ -123,7 +116,7 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-    hal_delay(1000);
+
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */

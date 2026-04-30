@@ -29,7 +29,10 @@ extern "C" {
 #include "main.h"
 
 /* USER CODE BEGIN Includes */
-
+#include "FreeRTOS.h"
+#include "cmsis_os.h"
+#include "queue.h"
+#include <string.h>
 /* USER CODE END Includes */
 
 extern CAN_HandleTypeDef hcan;
@@ -40,7 +43,15 @@ typedef struct
     uint16_t stdID;
     uint8_t data[8];
     uint8_t len;
-} RxMsg;
+} RxMsg; //接收can数据
+
+typedef struct {
+    uint16_t stdID;
+    uint8_t len;
+    uint8_t data[8];
+} CanMsg_t; //发送给oled
+
+extern QueueHandle_t can_rx_queue;
 /* USER CODE END Private defines */
 
 void MX_CAN_Init(void);

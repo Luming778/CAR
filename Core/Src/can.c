@@ -54,7 +54,7 @@ void MX_CAN_Init(void)
     Error_Handler();
   }
   /* USER CODE BEGIN CAN_Init 2 */
-   //HAL_CAN_ActivateNotification(&hcan, CAN_IT_RX_FIFO0_MSG_PENDING);
+   HAL_CAN_ActivateNotification(&hcan, CAN_IT_RX_FIFO0_MSG_PENDING);
   /* USER CODE END CAN_Init 2 */
 
 }
@@ -192,6 +192,26 @@ void CAN_ReceiveMsg(RxMsg rxMsg[], uint8_t * msgCount)
     rxMsg[i].stdID = rxHeader.StdId;
     rxMsg[i].len = rxHeader.DLC;
   }
+}
+
+void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
+{
+	  RxMsg rxMsg[4];     
+    uint8_t msgCount = 0;
+	  CAN_ReceiveMsg(rxMsg, &msgCount);
+	
+	  for(uint8_t i=0; i<msgCount; i++)
+    {
+        CanMsg_t msg;
+        msg.stdID = rxMsg[i].stdID;
+        msg.len   = rxMsg[i].len;
+        memcpy(msg.data, rxMsg[i].data, 8);
+
+        // 中断中安全发送到队列
+        BaseType_t xHigherPriorityTaskWoken = pdFALSE;
+        xQueueSendFromISR(can_rx_queue, &msg, &xHigherPriorityTaskWoken);
+        portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
+    }
 }
 /* USER CODE END 1 */
 

@@ -26,6 +26,11 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "stm32f1xx_hal.h"
+#include "can.h"
+#include "usart.h"
+#include "string.h"
+#include "OLED.h"
+#include "queue.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -52,6 +57,8 @@ TaskHandle_t  oled_handler;
 TaskHandle_t  can_handler;
 TaskHandle_t  wifi_handler;
 TaskHandle_t  voice_handler;
+
+QueueHandle_t can_rx_queue;
 /* USER CODE END Variables */
 /* Definitions for defaultTask */
 osThreadId_t defaultTaskHandle;
@@ -137,13 +144,15 @@ void MX_FREERTOS_Init(void) {
 /* USER CODE END Header_StartDefaultTask */
 void StartDefaultTask(void *argument)
 {
+	
   /* USER CODE BEGIN StartDefaultTask */
 	 // 进入临界区
   taskENTER_CRITICAL();
-	xTaskCreate(oled_task,"oled_task",128,NULL,1,&oled_handler);
-	xTaskCreate(can_task,"can_task",128,NULL,2,&can_handler);
-	xTaskCreate(wifi_task,"wifi_task",128,NULL,1,&wifi_handler);
+	xTaskCreate(oled_task,"oled_task",128,NULL,4,&oled_handler);
+	xTaskCreate(can_task,"can_task",128,NULL,3,&can_handler);
+	xTaskCreate(wifi_task,"wifi_task",128,NULL,3,&wifi_handler);
 	xTaskCreate(voice_task,"voice_task",128,NULL,1,&voice_handler);
+	can_rx_queue = xQueueCreate(5, sizeof(CanMsg_t));
    // 退出临界区
   taskEXIT_CRITICAL();
 	vTaskDelete(NULL);
@@ -159,19 +168,58 @@ void StartDefaultTask(void *argument)
 /* USER CODE BEGIN Application */
 void oled_task(void * pvParameters )
 {
+	CanMsg_t msg;
+	OLED_Printf(0,0, OLED_8X16,"车窗:");
+	OLED_Printf(0,16,OLED_8X16,"车门:");
+	OLED_Printf(0,32,OLED_8X16,"车灯:1");
 	
+	OLED_Update();
+//	uint16_t num=0;
 	while(1)
 	{
+		while(xQueueReceive(can_rx_queue, &msg, portMAX_DELAY) != pdPASS);
+//		if(msg.data[0] == 0x10)
+//		{
+//			num++;
+//			//OLED_Printf(40,32,OLED_8X16,"123'");
+//			OLED_ShowNum(40,32,num,4,OLED_8X16);
+//			printf("revecive\r\n");
+//			OLED_UpdateArea(40,32,32,16);
+//		}
+		OLED_ClearArea(40,0,32,32);
+		OLED_Printf(40,0,OLED_8X16,"关闭");
+		OLED_Printf(40,16,OLED_8X16,"开启");
+	  OLED_UpdateArea(40,0,32,32);
+		printf("%02x %02x %02x %2x\r\n",msg.data[0],msg.data[1],msg.data[2],msg.data[3]);
+		//vTaskDelay(1000);
 	}
 }
 
 
 void can_task(void * pvParameters )
 {
+
+  printf("send test ...\n");
+
+	// 发送报文
+	uint32_t stdID = 0x77f;
+	uint16_t stdID2 =0x768;
+	uint8_t * data = "abdc";
+  uint8_t * data2 = "111";
+	// 定义发送数据缓冲区，在基本信息的基础上拼接一个数字
+	uint8_t buffer[10] ={0} ;
+	 uint32_t i = 10;
 	while(1)
-	{
-			HAL_GPIO_TogglePin(GPIOB,GPIO_PIN_5);
-		  vTaskDelay(500);
+	{	
+    // 拼接要发送的报文信息
+		
+		
+		CAN_SendMsg(stdID, data, strlen((char *)data));
+		CAN_SendMsg(stdID2, data2, strlen((char *)data2));
+		printf("send ok...\r\n");
+
+		// 每隔1s发送一次报文
+		  vTaskDelay(1000);
 	}
 }
 
@@ -179,14 +227,15 @@ void wifi_task(void * pvParameters )
 {
 	while(1)
 	{
-		
+		HAL_GPIO_TogglePin(GPIOB,GPIO_PIN_5);
+		 vTaskDelay(500);
 	}
 }
 void voice_task(void * pvParameters )
 {
 	while(1)
 	{
-		
+		vTaskDelay(1000);
 	}
 }
 /* USER CODE END Application */

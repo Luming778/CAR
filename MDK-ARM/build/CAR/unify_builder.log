@@ -99,3 +99,47 @@ These source files will be recompiled
 [2026-04-28 15:42:20]	[done]
 	build successfully !
 
+[2026-04-30 19:42:26]	[info] incremental build: 37 source files changed
+These source files will be recompiled
+---
+'e:\car project\CAR\Core\Src\can.c': object (.o) file not exist
+'e:\car project\CAR\Core\Src\freertos.c': object (.o) file not exist
+'e:\car project\CAR\Core\Src\gpio.c': object (.o) file not exist
+'e:\car project\CAR\Core\Src\main.c': object (.o) file not exist
+'e:\car project\CAR\Core\Src\stm32f1xx_hal_msp.c': object (.o) file not exist
+'e:\car project\CAR\Core\Src\stm32f1xx_hal_timebase_tim.c': object (.o) file not exist
+'e:\car project\CAR\Core\Src\stm32f1xx_it.c': object (.o) file not exist
+'e:\car project\CAR\Core\Src\system_stm32f1xx.c': object (.o) file not exist
+'e:\car project\CAR\Core\Src\usart.c': object (.o) file not exist
+'e:\car project\CAR\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal.c': object (.o) file not exist
+'e:\car project\CAR\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_can.c': object (.o) file not exist
+'e:\car project\CAR\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_cortex.c': object (.o) file not exist
+'e:\car project\CAR\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_dma.c': object (.o) file not exist
+'e:\car project\CAR\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_exti.c': object (.o) file not exist
+'e:\car project\CAR\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_flash.c': object (.o) file not exist
+'e:\car project\CAR\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_flash_ex.c': object (.o) file not exist
+'e:\car project\CAR\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_gpio.c': object (.o) file not exist
+'e:\car project\CAR\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_gpio_ex.c': object (.o) file not exist
+'e:\car project\CAR\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_pwr.c': object (.o) file not exist
+'e:\car project\CAR\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_rcc.c': object (.o) file not exist
+'e:\car project\CAR\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_rcc_ex.c': object (.o) file not exist
+'e:\car project\CAR\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_tim.c': object (.o) file not exist
+'e:\car project\CAR\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_tim_ex.c': object (.o) file not exist
+'e:\car project\CAR\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_uart.c': object (.o) file not exist
+'e:\car project\CAR\Drivers\hardware\OLED.c': object (.o) file not exist
+'e:\car project\CAR\Drivers\hardware\OLED_Data.c': object (.o) file not exist
+'e:\car project\CAR\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': object (.o) file not exist
+'e:\car project\CAR\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': object (.o) file not exist
+'e:\car project\CAR\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': object (.o) file not exist
+'e:\car project\CAR\Middlewares\Third_Party\FreeRTOS\Source\list.c': object (.o) file not exist
+'e:\car project\CAR\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': object (.o) file not exist
+'e:\car project\CAR\Middlewares\Third_Party\FreeRTOS\Source\portable\RVDS\ARM_CM3\port.c': object (.o) file not exist
+'e:\car project\CAR\Middlewares\Third_Party\FreeRTOS\Source\queue.c': object (.o) file not exist
+'e:\car project\CAR\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': object (.o) file not exist
+'e:\car project\CAR\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': object (.o) file not exist
+'e:\car project\CAR\Middlewares\Third_Party\FreeRTOS\Source\timers.c': object (.o) file not exist
+'e:\car project\CAR\MDK-ARM\startup_stm32f103xe.s': object (.o) file not exist
+
+[2026-04-30 19:42:29]	[done]
+	build successfully !
+
