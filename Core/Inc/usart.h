@@ -30,6 +30,9 @@ extern "C" {
 
 /* USER CODE BEGIN Includes */
 #include <stdio.h>
+#include "circle_buffer.h"
+#include "FreeRTOS.h"
+#include "semphr.h"
 /* USER CODE END Includes */
 
 extern UART_HandleTypeDef huart1;
@@ -47,7 +50,9 @@ void MX_USART2_UART_Init(void);
 void MX_USART3_UART_Init(void);
 
 /* USER CODE BEGIN Prototypes */
-
+/* uart3 ??*/
+//state : ?? HAL_OK ,?? ??
+uint8_t uart3_write(const unsigned char *pData, uint16_t Size, uint32_t Timeout);
 /* USER CODE END Prototypes */
 
 #ifdef __cplusplus
